@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Công cụ &amp; Tài nguyên — Hthinh.dev</title>
+  <meta name="description" content="Bộ công cụ tính toán nhanh cho thiết kế mạch Analog CMOS (RC cutoff, dB converter, MOSFET gm/ro) và thư viện tài nguyên EDA.">
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body data-page="tools">
+  <div id="site-header-host"></div>
+
+  <main class="site-main">
+    <section class="site-container">
+      <div class="eyebrow reveal is-visible">Analog / Mixed-Signal Workbench</div>
+      <h1 class="page-title reveal is-visible reveal-d1">Công cụ tính nhanh &amp; Tài nguyên EDA</h1>
+      <p class="page-subtitle reveal is-visible reveal-d2">
+        Các máy tính ước lượng nhanh thường dùng khi phân tích mạch tương tự bằng tay và đối chiếu trên LTspice / ngspice.
+      </p>
+    </section>
+
+    <section class="site-container mt-6">
+      <div class="grid-3">
+        <!-- Calculator 1: RC Cutoff -->
+        <article class="surface-card p-card reveal is-visible">
+          <div class="flex-wrap-row mb-3" style="gap:0.7rem;">
+            <div class="icon-box icon-box-indigo">
+              <i data-lucide="activity" style="width:18px;height:18px;"></i>
+            </div>
+            <div>
+              <h2 style="margin:0;font-size:1.05rem;font-weight:700;">RC Pole / Cutoff</h2>
+              <div class="font-mono muted-text" style="font-size:0.72rem;">f_c = 1 / (2πRC)</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:0.75rem;">
+            <div>
+              <label for="rc-r" class="field-label">R (kΩ)</label>
+              <input id="rc-r" type="number" step="any" min="0" value="10" class="input-field input-mono">
+            </div>
+            <div>
+              <label for="rc-c" class="field-label">C (pF)</label>
+              <input id="rc-c" type="number" step="any" min="0" value="15.9" class="input-field input-mono">
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem;">
+            <div class="readout-box">
+              <div class="readout-label">Tần số cắt f_c (-3 dB)</div>
+              <div id="rc-fc" class="readout-value">—</div>
+            </div>
+            <div class="grid-2" style="gap:0.6rem;">
+              <div class="readout-box">
+                <div class="readout-label">τ = RC</div>
+                <div id="rc-tau" class="font-mono" style="font-weight:600;margin-top:0.15rem;font-size:0.9rem;">—</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">ω_c</div>
+                <div id="rc-wc" class="font-mono" style="font-weight:600;margin-top:0.15rem;font-size:0.9rem;">—</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Calculator 2: dB Converter -->
+        <article class="surface-card p-card reveal is-visible reveal-d1">
+          <div class="flex-wrap-row mb-3" style="gap:0.7rem;">
+            <div class="icon-box icon-box-cyan">
+              <i data-lucide="waves" style="width:18px;height:18px;"></i>
+            </div>
+            <div>
+              <h2 style="margin:0;font-size:1.05rem;font-weight:700;">Gain ↔ dB Converter</h2>
+              <div class="font-mono muted-text" style="font-size:0.72rem;">A_dB = 20 · log₁₀(A_v)</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:0.75rem;">
+            <div>
+              <label for="db-gain" class="field-label">Gain (V/V)</label>
+              <input id="db-gain" type="number" step="any" min="0" value="10" class="input-field input-mono">
+            </div>
+            <div>
+              <label for="db-value" class="field-label">Voltage (dB)</label>
+              <input id="db-value" type="number" step="any" value="20" class="input-field input-mono">
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem;">
+            <div class="readout-box">
+              <div class="readout-label">Quy đổi công suất (10·log₁₀)</div>
+              <div id="db-power" class="readout-value">—</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-label">Ghi chú nhanh</div>
+              <div id="db-note" class="font-mono muted-text" style="font-size:0.8rem;margin-top:0.2rem;">—</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Calculator 3: MOSFET Small-Signal Quick Calc -->
+        <article class="surface-card p-card reveal is-visible reveal-d2">
+          <div class="flex-wrap-row mb-3" style="gap:0.7rem;">
+            <div class="icon-box icon-box-emerald">
+              <i data-lucide="microchip" style="width:18px;height:18px;"></i>
+            </div>
+            <div>
+              <h2 style="margin:0;font-size:1.05rem;font-weight:700;">MOSFET Quick Calc</h2>
+              <div class="font-mono muted-text" style="font-size:0.72rem;">Square-law · Saturation</div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="gap:0.55rem;">
+            <div>
+              <label for="mos-id" class="field-label">I_D (µA)</label>
+              <input id="mos-id" type="number" step="any" min="0" value="100" class="input-field input-mono">
+            </div>
+            <div>
+              <label for="mos-vov" class="field-label">V_ov (mV)</label>
+              <input id="mos-vov" type="number" step="any" min="0" value="200" class="input-field input-mono">
+            </div>
+            <div>
+              <label for="mos-lambda" class="field-label">λ (1/V)</label>
+              <input id="mos-lambda" type="number" step="any" min="0" value="0.05" class="input-field input-mono">
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem;">
+            <div class="readout-box">
+              <div class="readout-label">Intrinsic Gain (g_m · r_o)</div>
+              <div id="mos-gain" class="readout-value">—</div>
+            </div>
+            <div class="grid-2" style="gap:0.6rem;">
+              <div class="readout-box">
+                <div class="readout-label">g_m = 2I_D / V_ov</div>
+                <div id="mos-gm" class="font-mono" style="font-weight:600;margin-top:0.15rem;font-size:0.9rem;">—</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">r_o = 1 / (λI_D)</div>
+                <div id="mos-ro" class="font-mono" style="font-weight:600;margin-top:0.15rem;font-size:0.9rem;">—</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="site-container section-block">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">Thư viện tham khảo</div>
+          <h2 class="section-title">Sách, công cụ EDA &amp; workflow đang dùng</h2>
+        </div>
+      </div>
+      <div id="tools-resources" class="grid-3"></div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="assets/js/data/site-data.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/tools.js"></script>
+</body>
+</html>

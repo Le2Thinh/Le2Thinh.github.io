@@ -1,474 +1,158 @@
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hthinh — Lê Hải Thịnh | UET-VNU</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            400: '#818cf8',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(100, 116, 139, 0.3);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(100, 116, 139, 0.5);
-        }
-
-        /* Subtle Circuit Grid Background */
-        .bg-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
-        }
-        .dark .bg-grid {
-            background-image: 
-                linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-        }
-
-        /* Scroll Reveal Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
-
-        /* Scroll Progress Bar */
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #6366f1, #06b6d4);
-            z-index: 100;
-            width: 0%;
-            transition: width 0.1s ease-out;
-        }
-
-        /* Floating Glow Orb */
-        @keyframes pulse-slow {
-            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
-            50% { transform: translate(20px, -20px) scale(1.08); opacity: 0.6; }
-        }
-        .glow-orb {
-            animation: pulse-slow 10s ease-in-out infinite;
-        }
-
-        /* Smooth Card Hover Lift */
-        .hover-card {
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
-        }
-        .hover-card:hover {
-            transform: translateY(-4px);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hthinh.dev — Lê Hải Thịnh | Analog IC & Systems</title>
+  <meta name="description" content="Không gian kỹ thuật cá nhân của Lê Hải Thịnh (Hthinh) — UET-VNU. Analog CMOS, Mixed-Signal IC Design, Embedded Linux và Hệ thống phần mềm.">
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 bg-grid overflow-x-hidden">
+<body data-page="home">
+  <div id="site-header-host"></div>
 
-    <!-- Scroll Progress Indicator -->
-    <div id="scroll-progress"></div>
+  <main class="site-main">
+    <!-- Hero -->
+    <section class="site-container" style="padding-top:1.5rem;padding-bottom:1.5rem;">
+      <div class="hero-grid">
+        <div>
+          <div class="pill reveal is-visible" style="margin-bottom:1.25rem;">
+            <i data-lucide="cpu" style="width:14px;height:14px;"></i>
+            <span>UET-VNU · Kỹ thuật Máy tính &amp; Vi mạch</span>
+          </div>
 
-    <!-- Ambient Background Glow -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div class="glow-orb absolute -top-32 -right-32 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl dark:bg-indigo-500/15"></div>
-        <div class="glow-orb absolute top-1/2 -left-40 w-80 h-80 rounded-full bg-cyan-500/15 blur-3xl dark:bg-cyan-500/10" style="animation-delay: -5s;"></div>
-    </div>
+          <h1 class="page-title reveal is-visible reveal-d1">
+            Chào bạn, mình là <span class="text-gradient">Lê Hải Thịnh</span> (Hthinh).
+          </h1>
 
-    <!-- Sticky Glass Header -->
-    <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-white/75 dark:bg-slate-950/75 border-b border-slate-200/70 dark:border-slate-800/70 transition-all duration-300">
-        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <a href="#top" class="flex items-center gap-2 font-mono font-semibold text-base tracking-tight hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
-                Hthinh<span class="text-slate-400 font-normal">.dev</span>
+          <p id="home-hero-intro" class="page-subtitle reveal is-visible reveal-d2"></p>
+
+          <div class="flex-wrap-row mt-6 reveal is-visible reveal-d3">
+            <a href="projects.html" class="btn btn-primary">
+              <i data-lucide="folder-git-2" style="width:16px;height:16px;"></i>
+              Xem dự án &amp; Lab
             </a>
-
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-                <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Giới thiệu</a>
-                <a href="#focus" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Định hướng</a>
-                <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Dự án</a>
-                <a href="#learning" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Cách học</a>
-            </nav>
-
-            <div class="flex items-center gap-3">
-                <button id="theme-toggle" aria-label="Đổi giao diện Sáng/Tối" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
-                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
-                </button>
-                <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity">
-                    Liên hệ
-                </a>
-            </div>
+            <a href="tools.html" class="btn btn-secondary">
+              <i data-lucide="sliders-horizontal" style="width:16px;height:16px;"></i>
+              Công cụ Analog IC
+            </a>
+            <a href="about.html" class="btn btn-secondary">
+              Lộ trình học tập
+              <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+            </a>
+          </div>
         </div>
-    </header>
 
-    <main id="top" class="pt-28 sm:pt-36 pb-20">
-        <!-- Hero Section -->
-        <section class="max-w-5xl mx-auto px-5 sm:px-8 min-h-[70vh] flex flex-col justify-center">
-            <div class="reveal active inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-mono font-medium w-fit mb-6">
-                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
-                <span>UET-VNU · Kỹ thuật Máy tính & Vi mạch</span>
-            </div>
+        <!-- Engineering Signal Card -->
+        <aside class="surface-card signal-panel reveal is-visible reveal-d2" aria-label="Tóm tắt kỹ thuật">
+          <div class="flex-between mb-3">
+            <span class="font-mono muted-text" style="font-size:0.72rem;">CH1 · ANALOG / MIXED-SIGNAL</span>
+            <span class="tag tag-emerald">ACTIVE</span>
+          </div>
 
-            <h1 class="reveal active reveal-delay-1 text-4xl sm:text-6xl font-bold tracking-tight leading-[1.15] text-slate-900 dark:text-white max-w-3xl">
-                Chào bạn, mình là <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-400">Lê Hải Thịnh</span> (Hthinh).
-            </h1>
+          <svg class="signal-svg" viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="0" y1="55" x2="360" y2="55" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 4"/>
+            <line x1="90" y1="0" x2="90" y2="110" stroke="currentColor" stroke-opacity="0.08"/>
+            <line x1="180" y1="0" x2="180" y2="110" stroke="currentColor" stroke-opacity="0.08"/>
+            <line x1="270" y1="0" x2="270" y2="110" stroke="currentColor" stroke-opacity="0.08"/>
+            <path class="waveform-path" d="M 4 55 C 24 12, 48 12, 68 55 C 88 98, 112 98, 132 55 C 152 12, 176 12, 196 55 C 216 98, 240 98, 260 55 C 280 12, 304 12, 324 55 C 336 80, 348 80, 356 55" stroke="url(#waveGrad)" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="waveGrad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
 
-            <p class="reveal active reveal-delay-2 mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
-                Sinh viên tại Đại học Công nghệ, ĐHQGHN. Mình đang khám phá giao điểm giữa <strong class="text-slate-800 dark:text-slate-200 font-medium">Analog CMOS</strong>, <strong class="text-slate-800 dark:text-slate-200 font-medium">Embedded Linux</strong> và <strong class="text-slate-800 dark:text-slate-200 font-medium">Hệ thống phần mềm</strong> — học từ bản chất, trực giác và thực hành mô phỏng.
+          <div id="home-quick-specs" class="grid-2 mt-4" style="gap:0.65rem;"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Core Pillars -->
+    <section class="site-container section-block">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">01 / Định hướng &amp; Nền tảng</div>
+          <h2 class="section-title">Ba trụ cột đang khám phá</h2>
+        </div>
+        <a href="about.html" class="btn btn-secondary btn-sm">
+          Xem chi tiết lộ trình
+          <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </a>
+      </div>
+      <div id="home-pillars" class="grid-3"></div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="site-container section-block">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">02 / Dự án &amp; Thí nghiệm</div>
+          <h2 class="section-title">Thực hành qua sản phẩm &amp; mô phỏng</h2>
+        </div>
+        <a href="projects.html" class="btn btn-secondary btn-sm">
+          Tất cả dự án
+          <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </a>
+      </div>
+      <div id="home-featured-projects" class="grid-2"></div>
+    </section>
+
+    <!-- Recent Technical Notes -->
+    <section class="site-container section-block">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">03 / Ghi chú kỹ thuật</div>
+          <h2 class="section-title">Knowledge Base &amp; Cornell Notes</h2>
+        </div>
+        <a href="notes.html" class="btn btn-secondary btn-sm">
+          Mở toàn bộ ghi chú
+          <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </a>
+      </div>
+      <div id="home-recent-notes" class="grid-3"></div>
+    </section>
+
+    <!-- Quick Hub CTA -->
+    <section class="site-container section-block">
+      <div class="surface-card p-card-lg reveal" style="background:linear-gradient(135deg, rgba(15,23,42,0.96), rgba(49,46,129,0.92));color:#f8fafc;border-color:rgba(129,140,248,0.28);">
+        <div class="flex-between" style="flex-wrap:wrap;gap:1.5rem;">
+          <div style="max-width:36rem;">
+            <div class="font-mono" style="font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:#a5b4fc;margin-bottom:0.45rem;">Kết nối &amp; Trao đổi</div>
+            <h2 style="margin:0 0 0.55rem;font-size:1.65rem;line-height:1.25;">Cùng học &amp; xây dựng về Analog IC, Embedded Linux</h2>
+            <p style="margin:0;color:#cbd5e1;font-size:0.95rem;">
+              Nếu bạn quan tâm đến thiết kế vi mạch, hệ thống nhúng hoặc muốn trao đổi về phương pháp học kỹ thuật, rất vui được kết nối!
             </p>
+          </div>
+          <div class="flex-wrap-row">
+            <a href="contact.html" class="btn" style="background:#ffffff;color:#0f172a;">
+              <i data-lucide="mail" style="width:15px;height:15px;"></i>
+              Đi tới trang Liên hệ
+            </a>
+            <a href="tools.html" class="btn" style="background:rgba(255,255,255,0.12);color:#ffffff;border-color:rgba(255,255,255,0.22);">
+              <i data-lucide="calculator" style="width:15px;height:15px;"></i>
+              Thử công cụ tính nhanh
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            <div class="reveal active reveal-delay-3 mt-9 flex flex-wrap items-center gap-4">
-                <a href="#focus" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm shadow-lg shadow-indigo-500/20 transition-all hover:-translate-y-0.5">
-                    Khám phá lộ trình
-                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
-                </a>
-                <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/60 hover:bg-white dark:hover:bg-slate-900 text-slate-700 dark:text-slate-200 font-medium text-sm transition-all">
-                    <i data-lucide="folder-git-2" class="w-4 h-4"></i>
-                    Xem dự án tiêu biểu
-                </a>
-            </div>
-        </section>
+  <div id="site-footer-host"></div>
 
-        <!-- About / Identity Overview -->
-        <section id="about" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
-            <div class="reveal">
-                <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">01 / Tổng quan</p>
-                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-6">Xây dựng nền tảng liên ngành từ gốc</h2>
-            </div>
-
-            <div class="grid md:grid-cols-12 gap-6 items-stretch">
-                <div class="reveal reveal-delay-1 md:col-span-7 p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-sm hover-card">
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                        Thay vì bó hẹp vào một chuyên ngành quá sớm, mình chọn cách đi song song giữa <strong>phần cứng/vi mạch</strong>, <strong>hệ thống nhúng</strong> và <strong>kỹ thuật phần mềm</strong>. Với mình, <strong>C và Linux</strong> là hai công cụ nền tảng kết nối tốt nhất cho mọi hướng đi kỹ thuật lâu dài.
-                    </p>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                        Mục tiêu ngắn hạn hiện tại là nắm vững nền tảng <strong>Analog CMOS</strong> (từ vật lý bán dẫn đến phân tích và mô phỏng trên LTspice) để tham gia các hoạt động, dự án tại câu lạc bộ vi mạch của trường.
-                    </p>
-                </div>
-
-                <div class="reveal reveal-delay-2 md:col-span-5 grid grid-cols-2 gap-4">
-                    <div class="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between hover-card">
-                        <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-500 mb-4"></i>
-                        <div>
-                            <div class="font-semibold text-base">UET-VNU</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Đại học Công nghệ</div>
-                        </div>
-                    </div>
-                    <div class="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between hover-card">
-                        <i data-lucide="laptop" class="w-5 h-5 text-cyan-500 mb-4"></i>
-                        <div>
-                            <div class="font-semibold text-base">macOS</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Môi trường làm việc</div>
-                        </div>
-                    </div>
-                    <div class="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between hover-card">
-                        <i data-lucide="activity" class="w-5 h-5 text-emerald-500 mb-4"></i>
-                        <div>
-                            <div class="font-semibold text-base">Analog CMOS</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ưu tiên hiện tại</div>
-                        </div>
-                    </div>
-                    <div class="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between hover-card">
-                        <i data-lucide="terminal" class="w-5 h-5 text-amber-500 mb-4"></i>
-                        <div>
-                            <div class="font-semibold text-base">C & Linux</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Nền tảng cốt lõi</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Focus Areas -->
-        <section id="focus" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
-            <div class="reveal">
-                <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">02 / Định hướng & Nền tảng</p>
-                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-10">Ba trụ cột đang khám phá</h2>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div class="reveal reveal-delay-1 p-7 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-400/60 dark:hover:border-indigo-500/60 hover-card">
-                    <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-5">
-                        <i data-lucide="microchip" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-lg font-semibold mb-2.5">Vi mạch & Bán dẫn</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                        Tiếp cận Analog CMOS qua sách <em>Razavi</em> và mô phỏng mạch bằng <strong>LTspice</strong> trên macOS. Học từ vật lý bán dẫn (Diode, BJT) đến phân tích mạch và trực giác tín hiệu.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">LTspice</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Analog CMOS</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Razavi</span>
-                    </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="reveal reveal-delay-2 p-7 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 hover:border-cyan-400/60 dark:hover:border-cyan-500/60 hover-card">
-                    <div class="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-950 flex items-center justify-center text-cyan-600 dark:text-cyan-400 mb-5">
-                        <i data-lucide="cpu" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-lg font-semibold mb-2.5">Hệ thống nhúng</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                        Tìm hiểu song song <strong>Embedded Linux</strong> và vi điều khiển. Chú trọng tư duy hệ thống, mô phỏng phần mềm và cách phần mềm giao tiếp gần với phần cứng.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">C</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Embedded Linux</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">MCU</span>
-                    </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="reveal reveal-delay-3 p-7 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-400/60 dark:hover:border-emerald-500/60 hover-card">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-5">
-                        <i data-lucide="network" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-lg font-semibold mb-2.5">Toán & Khoa học máy tính</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                        Củng cố các môn nền tảng tại UET: Java OOP nâng cao, Xác suất–Thống kê, Toán rời rạc (đồ thị, mật mã), Tín hiệu & Hệ thống (Fourier).
-                    </p>
-                    <div class="flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Java</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Signals</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Math</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Featured Project -->
-        <section id="projects" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
-            <div class="reveal">
-                <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">03 / Dự án tiêu biểu</p>
-                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-10">Thực hành qua sản phẩm thực tế</h2>
-            </div>
-
-            <div class="reveal reveal-delay-1 p-7 sm:p-10 rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none hover-card">
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
-                    <div class="flex items-center gap-3">
-                        <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-medium">Java · Maven · Networking</span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 font-mono">Team Project (4 thành viên)</span>
-                    </div>
-                </div>
-
-                <h3 class="text-2xl font-bold mb-3">Hệ thống Đấu giá Trực tuyến (Java-Auction-Project)</h3>
-                <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6 max-w-3xl">
-                    Đảm nhiệm vai trò phát triển tầng kiểm thử và giả lập giao tiếp mạng (<strong>FakeAuctionGateway</strong>) chạy trong bộ nhớ theo hợp đồng API đã thống nhất, giúp tách biệt luồng giao diện và server trong quá trình phát triển.
-                </p>
-
-                <div class="grid sm:grid-cols-3 gap-4 mb-6">
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-                        <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Kiến trúc</div>
-                        <div class="text-sm font-medium">Client–Server qua TCP Socket</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-                        <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Trọng tâm</div>
-                        <div class="text-sm font-medium">Request/Response & Concurrency</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-                        <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Kiểm thử</div>
-                        <div class="text-sm font-medium">In-memory Gateway & Assertions</div>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-                    <span>#TCP</span>
-                    <span>#Socket</span>
-                    <span>#ObjectStreams</span>
-                    <span>#ThreadPool</span>
-                    <span>#ProtocolDesign</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Learning Methodology -->
-        <section id="learning" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
-            <div class="reveal">
-                <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">04 / Phương pháp</p>
-                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-10">Cách mình tiếp cận kiến thức mới</h2>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="reveal reveal-delay-1 p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 hover-card">
-                    <div class="text-indigo-500 font-mono text-sm font-semibold mb-3">01</div>
-                    <h3 class="font-semibold mb-2">Bản chất trước công thức</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Luôn tìm trực giác và ví dụ trực quan trước khi đi vào phương trình hay tối ưu hóa.</p>
-                </div>
-
-                <div class="reveal reveal-delay-2 p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 hover-card">
-                    <div class="text-indigo-500 font-mono text-sm font-semibold mb-3">02</div>
-                    <h3 class="font-semibold mb-2">Cornell Notes</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Ghi chép có cấu trúc, kết hợp sơ đồ khái niệm, tổng kết và bài tập ngay trong một luồng.</p>
-                </div>
-
-                <div class="reveal reveal-delay-3 p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 hover-card">
-                    <div class="text-indigo-500 font-mono text-sm font-semibold mb-3">03</div>
-                    <h3 class="font-semibold mb-2">Ôn tập ngắt quãng</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Sử dụng Anki / RemNote với các phiên ôn ngắn 5–10 phút mỗi ngày để giữ nhịp học ổn định.</p>
-                </div>
-
-                <div class="reveal reveal-delay-4 p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 hover-card">
-                    <div class="text-indigo-500 font-mono text-sm font-semibold mb-3">04</div>
-                    <h3 class="font-semibold mb-2">Linh hoạt theo mùa thi</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Duy trì bước nhẹ 30–60 phút trong kỳ thi và tăng tốc độ tự học theo đầu ra hàng tuần sau kỳ thi.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-10">
-            <div class="reveal p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-slate-900 to-indigo-950 dark:from-indigo-950/80 dark:to-slate-900 text-white text-center relative overflow-hidden">
-                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-4">Kết nối & Trao đổi</h2>
-                <p class="text-slate-300 max-w-xl mx-auto mb-8 leading-relaxed">
-                    Nếu bạn quan tâm đến thiết kế vi mạch Analog CMOS, Embedded Linux hoặc muốn trao đổi về cách học kỹ thuật hiệu quả, rất vui được kết nối!
-                </p>
-                <div class="flex flex-wrap justify-center gap-4">
-                    <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-slate-900 font-medium text-sm hover:bg-indigo-50 transition-colors cursor-pointer">
-                        <i data-lucide="mail" class="w-4 h-4"></i>
-                        <span id="copy-btn-text">Sao chép Email liên hệ</span>
-                    </button>
-                    <a href="https://github.com/Le2Thinh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-sm transition-colors">
-                        <i data-lucide="github" class="w-4 h-4"></i>
-                        Le2Thinh
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="max-w-5xl mx-auto px-5 sm:px-8 py-8 border-t border-slate-200/70 dark:border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-        <div>© 2026 Lê Hải Thịnh (Hthinh). UET-VNU.</div>
-        <div class="font-mono">Built with HTML, Tailwind CSS & Vanilla JS</div>
-    </footer>
-
-    <!-- Interactive Toast Message (instead of alert) -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-50">
-        Đã sao chép email mẫu vào bộ nhớ tạm!
-    </div>
-
-    <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
-
-        // Scroll Progress Bar
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.scrollY;
-            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-            document.getElementById('scroll-progress').style.width = `${progress}%`;
-        });
-
-        // Intersection Observer for Smooth Scroll Reveal
-        const observerOptions = {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target); // Reveal once for clean UX
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.reveal').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Dark / Light Theme Toggle
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const htmlEl = document.documentElement;
-
-        // Check system preference or saved theme
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            htmlEl.classList.add('dark');
-        } else {
-            htmlEl.classList.remove('dark');
-        }
-
-        themeToggleBtn.addEventListener('click', () => {
-            htmlEl.classList.toggle('dark');
-            localStorage.theme = htmlEl.classList.contains('dark') ? 'dark' : 'light';
-        });
-
-        // Copy Email Helper (Safe for iFrame via execCommand)
-        function copyEmail() {
-            const email = "thinhleehai2007@gmail.com"; // Bạn có thể thay bằng email thật của mình
-            const tempInput = document.createElement("textarea");
-            tempInput.value = email;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand("copy");
-                showToast("Đã sao chép: " + email);
-            } catch (err) {
-                showToast("Không thể sao chép tự động");
-            }
-            document.body.removeChild(tempInput);
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
-                toast.classList.remove('opacity-100', 'translate-y-0');
-            }, 2500);
-        }
-    </script>
+  <script src="assets/js/data/site-data.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/home.js"></script>
 </body>
 </html>

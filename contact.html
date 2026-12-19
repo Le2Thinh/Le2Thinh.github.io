@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên hệ — Hthinh.dev</title>
+  <meta name="description" content="Kết nối và trao đổi với Lê Hải Thịnh (Hthinh) về Analog CMOS, Mixed-Signal IC Design, Embedded Linux và hợp tác kỹ thuật.">
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body data-page="contact">
+  <div id="site-header-host"></div>
+
+  <main class="site-main">
+    <section class="site-container">
+      <div class="eyebrow reveal is-visible">Liên hệ &amp; Kết nối</div>
+      <h1 class="page-title reveal is-visible reveal-d1">Cùng trao đổi về kỹ thuật &amp; vi mạch</h1>
+      <p class="page-subtitle reveal is-visible reveal-d2">
+        Mình luôn sẵn sàng trao đổi về Analog CMOS, LTspice, Embedded Linux, dự án học thuật hoặc phương pháp tự học hiệu quả.
+      </p>
+
+      <div class="grid-2 mt-6">
+        <article class="surface-card is-interactive p-card-lg reveal is-visible reveal-d2">
+          <div class="icon-box icon-box-indigo mb-4">
+            <i data-lucide="mail" style="width:20px;height:20px;"></i>
+          </div>
+          <h2 style="margin:0 0 0.45rem;font-size:1.25rem;">Email liên hệ</h2>
+          <p id="contact-email-display" class="font-mono secondary-text" style="margin:0 0 1.25rem;font-size:0.95rem;word-break:break-all;">—</p>
+          <div class="flex-wrap-row">
+            <button id="contact-copy-email" type="button" class="btn btn-primary btn-sm">
+              <i data-lucide="copy" style="width:14px;height:14px;"></i>
+              Sao chép Email
+            </button>
+            <a id="contact-mailto-btn" href="#" class="btn btn-secondary btn-sm">
+              <i data-lucide="send" style="width:14px;height:14px;"></i>
+              Mở ứng dụng Mail
+            </a>
+          </div>
+        </article>
+
+        <article class="surface-card is-interactive p-card-lg reveal is-visible reveal-d3">
+          <div class="icon-box icon-box-cyan mb-4">
+            <i data-lucide="github" style="width:20px;height:20px;"></i>
+          </div>
+          <h2 style="margin:0 0 0.45rem;font-size:1.25rem;">GitHub</h2>
+          <p class="muted-text" style="margin:0 0 0.45rem;font-size:0.92rem;">Theo dõi mã nguồn, các bài lab mô phỏng và ghi chú cập nhật theo thời gian.</p>
+          <a id="contact-github-link" href="#" target="_blank" rel="noopener noreferrer" class="font-mono" style="font-size:0.9rem;color:var(--accent-primary);text-decoration:none;display:inline-block;margin-bottom:1.15rem;">—</a>
+          <div>
+            <a id="contact-github-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+              Mở trang GitHub
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="site-container section-block">
+      <div class="surface-card p-card-lg reveal">
+        <div class="eyebrow">Chủ đề muốn kết nối</div>
+        <div class="grid-3 mt-3">
+          <div class="readout-box">
+            <div style="font-weight:600;margin-bottom:0.25rem;">Analog / Mixed-Signal IC</div>
+            <div class="muted-text" style="font-size:0.86rem;">Trao đổi bài tập Razavi, mô phỏng LTspice, câu lạc bộ vi mạch và hướng nghiên cứu.</div>
+          </div>
+          <div class="readout-box">
+            <div style="font-weight:600;margin-bottom:0.25rem;">Embedded Linux &amp; C</div>
+            <div class="muted-text" style="font-size:0.86rem;">Chia sẻ kinh nghiệm lập trình hệ thống, scripting và làm việc trên môi trường macOS/Linux.</div>
+          </div>
+          <div class="readout-box">
+            <div style="font-weight:600;margin-bottom:0.25rem;">Dự án &amp; Tự học</div>
+            <div class="muted-text" style="font-size:0.86rem;">Hợp tác đồ án, xây dựng hệ thống ghi chép Cornell / Anki và chia sẻ tài nguyên.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="assets/js/data/site-data.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/contact.js"></script>
+</body>
+</html>

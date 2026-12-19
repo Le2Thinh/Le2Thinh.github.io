@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dự án &amp; Lab — Hthinh.dev</title>
+  <meta name="description" content="Tổng hợp các dự án phần mềm, hệ thống nhúng và bài lab mô phỏng Analog / Mixed-Signal IC của Lê Hải Thịnh.">
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body data-page="projects">
+  <div id="site-header-host"></div>
+
+  <main class="site-main">
+    <section class="site-container">
+      <div class="eyebrow reveal is-visible">Dự án &amp; Lab Notebook</div>
+      <h1 class="page-title reveal is-visible reveal-d1">Sản phẩm, mô phỏng &amp; thực hành</h1>
+      <p class="page-subtitle reveal is-visible reveal-d2">
+        Không gian lưu trữ các đồ án phần mềm, thí nghiệm LTspice và những khối mạch Analog / Mixed-Signal trong tương lai. Chọn danh mục để lọc nhanh.
+      </p>
+
+      <div id="project-filters" class="filter-bar mt-6" role="tablist" aria-label="Lọc dự án theo danh mục"></div>
+    </section>
+
+    <section class="site-container mt-6">
+      <div id="projects-list" style="display:flex;flex-direction:column;gap:1.5rem;"></div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Chi tiết dự án">
+    <div id="project-modal-body" class="modal-panel"></div>
+  </div>
+
+  <div id="site-footer-host"></div>
+
+  <script src="assets/js/data/site-data.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/projects.js"></script>
+</body>
+</html>

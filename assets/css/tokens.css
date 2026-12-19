@@ -1,0 +1,97 @@
+/* ==========================================================================
+   DESIGN TOKENS — Hthinh.dev
+   Chỉnh sửa màu sắc, font chữ, bo góc và hiệu ứng cho toàn bộ website tại đây.
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light Theme Palette */
+  --bg-page: #f8fafc;
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-surface-solid: #ffffff;
+  --bg-surface-muted: #f1f5f9;
+  --bg-header: rgba(248, 250, 252, 0.82);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border-subtle: rgba(203, 213, 225, 0.72);
+  --border-strong: rgba(148, 163, 184, 0.55);
+
+  /* Signal / Brand Accents (Analog & Mixed-Signal inspired) */
+  --accent-primary: #4f46e5;
+  --accent-primary-hover: #4338ca;
+  --accent-primary-soft: rgba(79, 70, 229, 0.1);
+  --accent-secondary: #0891b2;
+  --accent-secondary-soft: rgba(8, 145, 178, 0.1);
+  --accent-emerald: #059669;
+  --accent-emerald-soft: rgba(5, 150, 105, 0.1);
+  --accent-amber: #d97706;
+  --accent-amber-soft: rgba(217, 119, 6, 0.1);
+
+  /* Circuit Grid */
+  --grid-line: rgba(79, 70, 229, 0.055);
+  --grid-dot: rgba(79, 70, 229, 0.11);
+
+  /* Glow Orbs */
+  --orb-1: rgba(99, 102, 241, 0.16);
+  --orb-2: rgba(6, 182, 212, 0.13);
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 12px 32px -12px rgba(79, 70, 229, 0.18), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-modal: 0 24px 64px -16px rgba(15, 23, 42, 0.35);
+
+  /* Radii & Spacing */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --container-max: 70rem; /* 1120px */
+  --header-height: 4rem;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+}
+
+.dark {
+  /* Dark Theme Palette (Oscilloscope / Lab console inspired) */
+  --bg-page: #070b14;
+  --bg-surface: rgba(15, 23, 42, 0.78);
+  --bg-surface-solid: #0f172a;
+  --bg-surface-muted: rgba(30, 41, 59, 0.72);
+  --bg-header: rgba(7, 11, 20, 0.82);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-subtle: rgba(51, 65, 85, 0.68);
+  --border-strong: rgba(71, 85, 105, 0.8);
+
+  --accent-primary: #818cf8;
+  --accent-primary-hover: #6366f1;
+  --accent-primary-soft: rgba(129, 140, 248, 0.14);
+  --accent-secondary: #22d3ee;
+  --accent-secondary-soft: rgba(34, 211, 238, 0.13);
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.13);
+  --accent-amber: #fbbf24;
+  --accent-amber-soft: rgba(251, 191, 36, 0.13);
+
+  --grid-line: rgba(148, 163, 184, 0.055);
+  --grid-dot: rgba(129, 140, 248, 0.16);
+
+  --orb-1: rgba(99, 102, 241, 0.15);
+  --orb-2: rgba(34, 211, 238, 0.1);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px -14px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 14px 36px -14px rgba(99, 102, 241, 0.28), 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 28px 72px -18px rgba(0, 0, 0, 0.72);
+}

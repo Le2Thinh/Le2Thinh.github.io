@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu &amp; Lộ trình — Hthinh.dev</title>
+  <meta name="description" content="Giới thiệu về Lê Hải Thịnh (Hthinh), nền tảng học thuật tại UET-VNU, lộ trình hướng tới Analog / Mixed-Signal IC Design và phương pháp học.">
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body data-page="about">
+  <div id="site-header-host"></div>
+
+  <main class="site-main">
+    <section class="site-container">
+      <div class="eyebrow reveal is-visible">Giới thiệu &amp; Định hướng</div>
+      <h1 class="page-title reveal is-visible reveal-d1">Xây dựng nền tảng liên ngành từ gốc</h1>
+      <p class="page-subtitle reveal is-visible reveal-d2">
+        Từ C &amp; Linux đến Analog CMOS và Mixed-Signal IC Design — đi từng bước chắc chắn dựa trên bản chất vật lý, tư duy hệ thống và thực hành mô phỏng.
+      </p>
+
+      <div class="grid-2 mt-6" style="align-items:stretch;">
+        <article id="about-bio" class="surface-card p-card-lg reveal is-visible reveal-d2"></article>
+        <div id="about-specs" class="grid-2 reveal is-visible reveal-d3"></div>
+      </div>
+    </section>
+
+    <section class="site-container section-block">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">01 / Lộ trình phát triển</div>
+          <h2 class="section-title">Từ nền tảng tới Thiết kế vi mạch Tương tự &amp; Hỗn hợp</h2>
+        </div>
+      </div>
+      <div id="about-roadmap" class="timeline"></div>
+    </section>
+
+    <section class="site-container section-block">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">02 / Phương pháp</div>
+          <h2 class="section-title">Cách mình tiếp cận kiến thức mới</h2>
+        </div>
+      </div>
+      <div id="about-methods" class="grid-4"></div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="assets/js/data/site-data.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/about.js"></script>
+</body>
+</html>
