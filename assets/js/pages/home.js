@@ -54,28 +54,6 @@
       .join('');
   }
 
-  function renderRecentNotes() {
-    const el = document.getElementById('home-recent-notes');
-    if (!el) return;
-    el.innerHTML = data.notes
-      .slice(0, 3)
-      .map(
-        (n, idx) => `
-        <article class="surface-card is-interactive p-card reveal reveal-d${idx + 1}" style="display:flex;flex-direction:column;">
-          <div class="flex-between mb-2">
-            <span class="tag ${toneTag[n.tone] || 'tag-accent'}">${n.categoryLabel}</span>
-            <span class="font-mono muted-text" style="font-size:0.72rem;">${n.readTime}</span>
-          </div>
-          <h3 style="margin:0.35rem 0 0.5rem;font-size:1.02rem;font-weight:600;line-height:1.4;">${n.title}</h3>
-          <p class="muted-text" style="font-size:0.86rem;margin:0 0 1rem;flex:1;">${n.summary}</p>
-          <a href="notes.html#${n.id}" class="font-mono" style="font-size:0.78rem;color:var(--accent-primary);text-decoration:none;display:inline-flex;align-items:center;gap:0.3rem;">
-            Đọc ghi chú <i data-lucide="arrow-right" style="width:13px;height:13px;"></i>
-          </a>
-        </article>`
-      )
-      .join('');
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     const intro = document.getElementById('home-hero-intro');
     if (intro) intro.innerHTML = data.profile.heroIntro;
@@ -100,7 +78,6 @@
 
     renderPillars();
     renderFeaturedProjects();
-    renderRecentNotes();
 
     if (window.SiteUI) {
       window.SiteUI.refreshIcons();

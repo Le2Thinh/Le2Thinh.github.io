@@ -11,6 +11,7 @@
 *.swo
 
 # Local / temp
+Context.md
 node_modules/
 *.log
 tmp/

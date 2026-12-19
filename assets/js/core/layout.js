@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CORE LAYOUT MODULE — Hthinh.dev
+   CORE LAYOUT MODULE — 2ThinhLe.dev
    Tự động render Header, Mobile Nav, Footer, Toast, Theme Toggle,
    Scroll Progress Bar và Scroll Reveal cho tất cả các trang.
    ========================================================================== */
