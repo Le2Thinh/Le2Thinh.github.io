@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Công cụ &amp; Tài nguyên — 2ThinhLe.dev</title>
-  <meta name="description" content="Bộ công cụ tính toán nhanh cho thiết kế mạch Analog CMOS (RC cutoff, dB converter, MOSFET gm/ro) và thư viện tài nguyên EDA.">
+  <title>Analog IC Design Lab — 2ThinhLe.dev</title>
+  <meta name="description" content="Phòng lab thiết kế vi mạch tương tự (Analog IC Design Lab): MOSFET sizing & gm/ID, Bode & stability analyzer, Current Mirror & Miller OTA sizing, Noise & kT/C, Pelgrom mismatch & layout parasitics, SPICE netlist generator và Sign-off checklist.">
   <script>
     if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
       document.documentElement.classList.add('dark');
@@ -21,147 +21,842 @@
   <div id="site-header-host"></div>
 
   <main class="site-main">
+    <!-- Lab Hero Header -->
     <section class="site-container">
-      <div class="eyebrow reveal is-visible">Analog / Mixed-Signal Workbench</div>
-      <h1 class="page-title reveal is-visible reveal-d1">Công cụ tính nhanh &amp; Tài nguyên EDA</h1>
-      <p class="page-subtitle reveal is-visible reveal-d2">
-        Các máy tính ước lượng nhanh thường dùng khi phân tích mạch tương tự bằng tay và đối chiếu trên LTspice / ngspice.
-      </p>
-    </section>
-
-    <section class="site-container mt-6">
-      <div class="grid-3">
-        <!-- Calculator 1: RC Cutoff -->
-        <article class="surface-card p-card reveal is-visible">
-          <div class="flex-wrap-row mb-3" style="gap:0.7rem;">
-            <div class="icon-box icon-box-indigo">
-              <i data-lucide="activity" style="width:18px;height:18px;"></i>
-            </div>
-            <div>
-              <h2 style="margin:0;font-size:1.05rem;font-weight:700;">RC Pole / Cutoff</h2>
-              <div class="font-mono muted-text" style="font-size:0.72rem;">f_c = 1 / (2πRC)</div>
-            </div>
-          </div>
-
-          <div class="grid-2" style="gap:0.75rem;">
-            <div>
-              <label for="rc-r" class="field-label">R (kΩ)</label>
-              <input id="rc-r" type="number" step="any" min="0" value="10" class="input-field input-mono">
-            </div>
-            <div>
-              <label for="rc-c" class="field-label">C (pF)</label>
-              <input id="rc-c" type="number" step="any" min="0" value="15.9" class="input-field input-mono">
-            </div>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem;">
-            <div class="readout-box">
-              <div class="readout-label">Tần số cắt f_c (-3 dB)</div>
-              <div id="rc-fc" class="readout-value">—</div>
-            </div>
-            <div class="grid-2" style="gap:0.6rem;">
-              <div class="readout-box">
-                <div class="readout-label">τ = RC</div>
-                <div id="rc-tau" class="font-mono" style="font-weight:600;margin-top:0.15rem;font-size:0.9rem;">—</div>
-              </div>
-              <div class="readout-box">
-                <div class="readout-label">ω_c</div>
-                <div id="rc-wc" class="font-mono" style="font-weight:600;margin-top:0.15rem;font-size:0.9rem;">—</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Calculator 2: dB Converter -->
-        <article class="surface-card p-card reveal is-visible reveal-d1">
-          <div class="flex-wrap-row mb-3" style="gap:0.7rem;">
-            <div class="icon-box icon-box-cyan">
-              <i data-lucide="waves" style="width:18px;height:18px;"></i>
-            </div>
-            <div>
-              <h2 style="margin:0;font-size:1.05rem;font-weight:700;">Gain ↔ dB Converter</h2>
-              <div class="font-mono muted-text" style="font-size:0.72rem;">A_dB = 20 · log₁₀(A_v)</div>
-            </div>
-          </div>
-
-          <div class="grid-2" style="gap:0.75rem;">
-            <div>
-              <label for="db-gain" class="field-label">Gain (V/V)</label>
-              <input id="db-gain" type="number" step="any" min="0" value="10" class="input-field input-mono">
-            </div>
-            <div>
-              <label for="db-value" class="field-label">Voltage (dB)</label>
-              <input id="db-value" type="number" step="any" value="20" class="input-field input-mono">
-            </div>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem;">
-            <div class="readout-box">
-              <div class="readout-label">Quy đổi công suất (10·log₁₀)</div>
-              <div id="db-power" class="readout-value">—</div>
-            </div>
-            <div class="readout-box">
-              <div class="readout-label">Ghi chú nhanh</div>
-              <div id="db-note" class="font-mono muted-text" style="font-size:0.8rem;margin-top:0.2rem;">—</div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Calculator 3: MOSFET Small-Signal Quick Calc -->
-        <article class="surface-card p-card reveal is-visible reveal-d2">
-          <div class="flex-wrap-row mb-3" style="gap:0.7rem;">
-            <div class="icon-box icon-box-emerald">
-              <i data-lucide="microchip" style="width:18px;height:18px;"></i>
-            </div>
-            <div>
-              <h2 style="margin:0;font-size:1.05rem;font-weight:700;">MOSFET Quick Calc</h2>
-              <div class="font-mono muted-text" style="font-size:0.72rem;">Square-law · Saturation</div>
-            </div>
-          </div>
-
-          <div class="grid-3" style="gap:0.55rem;">
-            <div>
-              <label for="mos-id" class="field-label">I_D (µA)</label>
-              <input id="mos-id" type="number" step="any" min="0" value="100" class="input-field input-mono">
-            </div>
-            <div>
-              <label for="mos-vov" class="field-label">V_ov (mV)</label>
-              <input id="mos-vov" type="number" step="any" min="0" value="200" class="input-field input-mono">
-            </div>
-            <div>
-              <label for="mos-lambda" class="field-label">λ (1/V)</label>
-              <input id="mos-lambda" type="number" step="any" min="0" value="0.05" class="input-field input-mono">
-            </div>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem;">
-            <div class="readout-box">
-              <div class="readout-label">Intrinsic Gain (g_m · r_o)</div>
-              <div id="mos-gain" class="readout-value">—</div>
-            </div>
-            <div class="grid-2" style="gap:0.6rem;">
-              <div class="readout-box">
-                <div class="readout-label">g_m = 2I_D / V_ov</div>
-                <div id="mos-gm" class="font-mono" style="font-weight:600;margin-top:0.15rem;font-size:0.9rem;">—</div>
-              </div>
-              <div class="readout-box">
-                <div class="readout-label">r_o = 1 / (λI_D)</div>
-                <div id="mos-ro" class="font-mono" style="font-weight:600;margin-top:0.15rem;font-size:0.9rem;">—</div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="site-container section-block">
-      <div class="section-header reveal">
+      <div class="lab-header-bar">
         <div>
-          <div class="eyebrow">Thư viện tham khảo</div>
-          <h2 class="section-title">Sách, công cụ EDA &amp; workflow đang dùng</h2>
+          <div class="eyebrow reveal is-visible">
+            <i data-lucide="cpu" style="width:14px;height:14px;"></i>
+            CMOS Analog &amp; Mixed-Signal Workbench
+          </div>
+          <h1 class="page-title reveal is-visible reveal-d1">Analog IC Design Lab</h1>
+          <p class="page-subtitle reveal is-visible reveal-d2">
+            Phòng lab thực hành và tính toán nhanh dùng xuyên suốt một dự án Analog CMOS: từ sizing transistor, phân tích Bode/ổn định, thiết kế Mirror &amp; Miller OTA, ngân sách nhiễu, kiểm tra layout/mismatch đến xuất netlist SPICE và checklist sign-off.
+          </p>
+        </div>
+
+        <div class="lab-status-strip reveal is-visible reveal-d2">
+          <span class="tag tag-emerald">T = 300 K</span>
+          <span class="tag tag-accent">7 MODULES</span>
+          <span class="tag tag-cyan">LTSPICE / NGSPICE</span>
         </div>
       </div>
-      <div id="tools-resources" class="grid-3"></div>
+
+      <!-- Sticky Module Tabs -->
+      <div class="lab-tabs-wrap" role="tablist" aria-label="Các module trong Analog IC Design Lab">
+        <div class="lab-tabs">
+          <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" data-lab-tab="mosfet">
+            <i data-lucide="microchip" style="width:15px;height:15px;"></i>
+            MOSFET &amp; gm/ID
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="bode">
+            <i data-lucide="activity" style="width:15px;height:15px;"></i>
+            Bode &amp; Stability
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="blocks">
+            <i data-lucide="git-merge" style="width:15px;height:15px;"></i>
+            Mirror &amp; Miller OTA
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="noise">
+            <i data-lucide="waves" style="width:15px;height:15px;"></i>
+            Noise &amp; Thermal
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="layout">
+            <i data-lucide="grid" style="width:15px;height:15px;"></i>
+            Layout &amp; Matching
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="spice">
+            <i data-lucide="terminal" style="width:15px;height:15px;"></i>
+            SPICE Netlist
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="utils">
+            <i data-lucide="clipboard-check" style="width:15px;height:15px;"></i>
+            Converters &amp; Sign-off
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-container">
+      <!-- ================================================================
+           MODULE 1: MOSFET & gm/ID SIZING + ID-VDS CURVES
+           ================================================================ -->
+      <div class="lab-panel is-active" data-lab-panel="mosfet" role="tabpanel">
+        <div class="lab-grid-main">
+          <article class="surface-card p-card">
+            <div class="flex-between mb-3" style="flex-wrap:wrap;gap:0.6rem;">
+              <div class="flex-wrap-row" style="gap:0.65rem;">
+                <div class="icon-box icon-box-indigo">
+                  <i data-lucide="microchip" style="width:18px;height:18px;"></i>
+                </div>
+                <div>
+                  <h2 style="margin:0;font-size:1.1rem;font-weight:700;">Transistor Sizing</h2>
+                  <div class="font-mono muted-text" style="font-size:0.72rem;">Level-1 / Square-Law + gm/ID</div>
+                </div>
+              </div>
+              <div class="segmented-ctrl" role="group" aria-label="Loại MOSFET">
+                <button type="button" class="segmented-btn is-active" data-mos-type="nmos">NMOS</button>
+                <button type="button" class="segmented-btn" data-mos-type="pmos">PMOS</button>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="mos-preset" class="field-label">Process Preset (ước lượng nhanh)</label>
+              <select id="mos-preset" class="input-field lab-select input-mono">
+                <option value="180">Generic CMOS 180nm (Razavi typical)</option>
+                <option value="130">SkyWater SKY130 (130nm · 1.8 V)</option>
+                <option value="65">Deep Sub-micron 65nm (1.2 V)</option>
+              </select>
+            </div>
+
+            <div class="lab-form-grid">
+              <div>
+                <label for="mos-kn" class="field-label">μ·C_ox (µA/V²)</label>
+                <input id="mos-kn" type="number" step="any" min="1" value="200" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mos-vth" class="field-label">|V_TH| (V)</label>
+                <input id="mos-vth" type="number" step="0.01" min="0" value="0.50" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mos-id" class="field-label">I_D (µA)</label>
+                <input id="mos-id" type="number" step="any" min="0.1" value="100" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mos-vov" class="field-label">V_ov = |V_GS|-|V_TH| (mV)</label>
+                <input id="mos-vov" type="number" step="1" min="10" value="200" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mos-l" class="field-label">L (µm)</label>
+                <input id="mos-l" type="number" step="0.01" min="0.05" value="0.50" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mos-lambda" class="field-label">λ (1/V)</label>
+                <input id="mos-lambda" type="number" step="0.01" min="0" value="0.10" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mos-vds" class="field-label">|V_DS| (V) — điểm làm việc</label>
+                <input id="mos-vds" type="number" step="0.05" min="0" value="0.90" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mos-vdd" class="field-label">V_DD (V) — trục V_DS</label>
+                <input id="mos-vdd" type="number" step="0.1" min="0.5" value="1.8" class="input-field input-mono">
+              </div>
+            </div>
+
+            <div class="lab-formula mt-4">
+              W/L = 2·I_D / (μC_ox · V_ov²) · g_m = 2·I_D / V_ov · g_m/I_D = 2/V_ov · r_o ≈ 1/(λ·I_D)
+            </div>
+          </article>
+
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <article class="surface-card p-card">
+              <div class="flex-between mb-3" style="flex-wrap:wrap;gap:0.5rem;">
+                <h3 style="margin:0;font-size:1rem;font-weight:700;">Thông số Small-Signal &amp; Sizing</h3>
+                <span id="mos-region-badge" class="tag tag-emerald">SATURATION</span>
+              </div>
+              <div class="lab-readout-grid cols-3">
+                <div class="readout-box">
+                  <div class="readout-label">W / L (cần thiết)</div>
+                  <div id="mos-wl" class="readout-value">—</div>
+                  <div id="mos-w" class="readout-sub">W = —</div>
+                </div>
+                <div class="readout-box">
+                  <div class="readout-label">g_m</div>
+                  <div id="mos-gm" class="readout-value-sm">—</div>
+                  <div id="mos-gmid" class="readout-sub">gm/ID = —</div>
+                </div>
+                <div class="readout-box">
+                  <div class="readout-label">r_o (Output R)</div>
+                  <div id="mos-ro" class="readout-value-sm">—</div>
+                  <div id="mos-va" class="readout-sub">V_A = —</div>
+                </div>
+                <div class="readout-box">
+                  <div class="readout-label">Intrinsic Gain</div>
+                  <div id="mos-av0" class="readout-value-sm">—</div>
+                  <div id="mos-av0-db" class="readout-sub">— dB</div>
+                </div>
+                <div class="readout-box">
+                  <div class="readout-label">|V_GS| bias</div>
+                  <div id="mos-vgs" class="readout-value-sm">—</div>
+                  <div id="mos-vdsat" class="readout-sub">V_DSAT = —</div>
+                </div>
+                <div class="readout-box">
+                  <div class="readout-label">f_T (ước lượng)</div>
+                  <div id="mos-ft" class="readout-value-sm">—</div>
+                  <div class="readout-sub">≈ 3μV_ov / (4πL²)</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="surface-card p-card">
+              <div class="flex-between mb-2" style="flex-wrap:wrap;gap:0.5rem;">
+                <div>
+                  <h3 style="margin:0;font-size:1rem;font-weight:700;">Đặc tuyến |I_D| – |V_DS|</h3>
+                  <div class="font-mono muted-text" style="font-size:0.72rem;">Vùng Triode vs Saturation &amp; Operating Point (OP)</div>
+                </div>
+                <span class="font-mono muted-text" style="font-size:0.72rem;">Bước V_ov: ±50%</span>
+              </div>
+              <div class="lab-plot-box">
+                <svg id="mos-plot-svg" class="lab-plot-svg" viewBox="0 0 600 260" role="img" aria-label="Biểu đồ đặc tuyến ID-VDS của MOSFET"></svg>
+                <div class="lab-legend">
+                  <span><span class="lab-legend-dot" style="background:var(--accent-primary);"></span>I_D tại V_ov đã chọn</span>
+                  <span><span class="lab-legend-dot" style="background:var(--accent-secondary);"></span>Các đường V_ov lân cận</span>
+                  <span><span class="lab-legend-dot" style="background:var(--accent-emerald);"></span>Điểm làm việc (OP)</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           MODULE 2: BODE & STABILITY ANALYZER
+           ================================================================ -->
+      <div class="lab-panel" data-lab-panel="bode" role="tabpanel">
+        <div class="lab-grid-main">
+          <article class="surface-card p-card">
+            <div class="flex-wrap-row mb-3" style="gap:0.65rem;">
+              <div class="icon-box icon-box-cyan">
+                <i data-lucide="activity" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:1.1rem;font-weight:700;">Loop Gain Parameters</h2>
+                <div class="font-mono muted-text" style="font-size:0.72rem;">Tối đa 3 cực (p1, p2, p3) &amp; 1 không (z1)</div>
+              </div>
+            </div>
+
+            <div class="lab-form-grid">
+              <div>
+                <label for="bode-a0" class="field-label">DC Gain A₀ (dB)</label>
+                <input id="bode-a0" type="number" step="1" min="0" max="140" value="70" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="bode-fp1" class="field-label">Cực chính f_p1 (kHz)</label>
+                <input id="bode-fp1" type="number" step="any" min="0.001" value="10" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="bode-fp2" class="field-label">Cực phụ f_p2 (MHz)</label>
+                <input id="bode-fp2" type="number" step="any" min="0" value="60" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="bode-fp3" class="field-label">Cực f_p3 (MHz, 0 = tắt)</label>
+                <input id="bode-fp3" type="number" step="any" min="0" value="0" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="bode-fz1" class="field-label">Zero f_z1 (MHz, 0 = tắt)</label>
+                <input id="bode-fz1" type="number" step="any" min="0" value="120" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="bode-ztype" class="field-label">Loại Zero z₁</label>
+                <select id="bode-ztype" class="input-field lab-select input-mono">
+                  <option value="rhp">RHP Zero (Miller, kéo pha ↓)</option>
+                  <option value="lhp">LHP Zero (Bù pha ↑)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lab-formula mt-4">
+              Mục tiêu thiết kế thông dụng: Phase Margin PM ≥ 60° (đáp ứng step mượt, không overshoot), Gain Margin GM ≥ 10 dB. RHP zero làm giảm PM giống một pole!
+            </div>
+          </article>
+
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <article class="surface-card p-card">
+              <div class="flex-between mb-3" style="flex-wrap:wrap;gap:0.5rem;">
+                <h3 style="margin:0;font-size:1rem;font-weight:700;">Chỉ số ổn định (Open-Loop)</h3>
+                <span id="bode-status" class="tag tag-emerald">—</span>
+              </div>
+              <div class="lab-readout-grid cols-3">
+                <div class="readout-box">
+                  <div class="readout-label">Phase Margin (PM)</div>
+                  <div id="bode-pm" class="readout-value">—</div>
+                  <div id="bode-pm-note" class="readout-sub">tại f_u</div>
+                </div>
+                <div class="readout-box">
+                  <div class="readout-label">Unity-Gain BW (f_u)</div>
+                  <div id="bode-fu" class="readout-value-sm">—</div>
+                  <div id="bode-gbw" class="readout-sub">A₀·f_p1 = —</div>
+                </div>
+                <div class="readout-box">
+                  <div class="readout-label">Gain Margin (GM)</div>
+                  <div id="bode-gm" class="readout-value-sm">—</div>
+                  <div id="bode-f180" class="readout-sub">tại f_−180°</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="surface-card p-card">
+              <div class="flex-between mb-2">
+                <h3 style="margin:0;font-size:1rem;font-weight:700;">Bode Plot (Magnitude &amp; Phase)</h3>
+                <span class="font-mono muted-text" style="font-size:0.72rem;">10 Hz → 10 GHz</span>
+              </div>
+              <div class="lab-plot-box">
+                <svg id="bode-plot-svg" class="lab-plot-svg" viewBox="0 0 640 310" role="img" aria-label="Biểu đồ Bode Magnitude và Phase"></svg>
+                <div class="lab-legend">
+                  <span><span class="lab-legend-dot" style="background:var(--accent-primary);"></span>|T(jω)| (dB)</span>
+                  <span><span class="lab-legend-dot" style="background:var(--accent-secondary);"></span>∠T(jω) (°)</span>
+                  <span><span class="lab-legend-dot" style="background:var(--accent-emerald);"></span>0 dB / −180°</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           MODULE 3: CURRENT MIRROR & TWO-STAGE MILLER OTA SIZING
+           ================================================================ -->
+      <div class="lab-panel" data-lab-panel="blocks" role="tabpanel">
+        <div class="grid-2" style="align-items:start;">
+          <!-- Two-Stage Miller OTA First-Cut Sizing -->
+          <article class="surface-card p-card">
+            <div class="flex-wrap-row mb-3" style="gap:0.65rem;">
+              <div class="icon-box icon-box-indigo">
+                <i data-lucide="git-merge" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:1.1rem;font-weight:700;">Two-Stage Miller OTA Sizing</h2>
+                <div class="font-mono muted-text" style="font-size:0.72rem;">First-cut hand calculation (PM ≥ 60°)</div>
+              </div>
+            </div>
+
+            <div class="lab-form-grid">
+              <div>
+                <label for="ota-gbw" class="field-label">Target GBW (MHz)</label>
+                <input id="ota-gbw" type="number" step="1" min="0.1" value="50" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="ota-cl" class="field-label">Load Cap C_L (pF)</label>
+                <input id="ota-cl" type="number" step="0.5" min="0.1" value="5" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="ota-sr" class="field-label">Slew Rate SR (V/µs)</label>
+                <input id="ota-sr" type="number" step="1" min="0.5" value="40" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="ota-vov1" class="field-label">V_ov1 input pair (mV)</label>
+                <input id="ota-vov1" type="number" step="10" min="50" value="150" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="ota-vdd" class="field-label">V_DD (V)</label>
+                <input id="ota-vdd" type="number" step="0.1" min="0.8" value="1.8" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="ota-ratio" class="field-label">Hệ số C_c / C_L</label>
+                <input id="ota-ratio" type="number" step="0.05" min="0.15" max="1" value="0.30" class="input-field input-mono">
+              </div>
+            </div>
+
+            <div class="lab-readout-grid cols-3 mt-4">
+              <div class="readout-box">
+                <div class="readout-label">Miller C_c</div>
+                <div id="ota-cc" class="readout-value-sm">—</div>
+                <div class="readout-sub">≥ 0.22·C_L (60°)</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">Tail I_tail (min)</div>
+                <div id="ota-itail" class="readout-value-sm">—</div>
+                <div class="readout-sub">từ max(SR, GBW)</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">g_m1 (Stage 1)</div>
+                <div id="ota-gm1" class="readout-value-sm">—</div>
+                <div class="readout-sub">2π·GBW·C_c</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">g_m6 (Stage 2)</div>
+                <div id="ota-gm6" class="readout-value-sm">—</div>
+                <div class="readout-sub">≈ 10·g_m1 (RHP≫GBW)</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">Nulling R_z</div>
+                <div id="ota-rz" class="readout-value-sm">—</div>
+                <div class="readout-sub">R_z = (C_L+C_c)/(g_m6·C_c)</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">Power P_D (ước)</div>
+                <div id="ota-pd" class="readout-value-sm">—</div>
+                <div id="ota-i2" class="readout-sub">I_2 ≈ —</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Current Mirror Headroom & Cascode -->
+          <article class="surface-card p-card">
+            <div class="flex-wrap-row mb-3" style="gap:0.65rem;">
+              <div class="icon-box icon-box-emerald">
+                <i data-lucide="copy" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:1.1rem;font-weight:700;">Current Mirror &amp; Cascode</h2>
+                <div class="font-mono muted-text" style="font-size:0.72rem;">Headroom, R_out &amp; Current Ratio</div>
+              </div>
+            </div>
+
+            <div class="lab-form-grid">
+              <div>
+                <label for="cm-iref" class="field-label">I_ref (µA)</label>
+                <input id="cm-iref" type="number" step="1" min="0.5" value="20" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="cm-m" class="field-label">Tỷ số sao chép M = I_out/I_ref</label>
+                <input id="cm-m" type="number" step="0.5" min="0.25" value="4" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="cm-vth" class="field-label">V_TH (V)</label>
+                <input id="cm-vth" type="number" step="0.02" min="0.1" value="0.50" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="cm-vov" class="field-label">V_ov (mV)</label>
+                <input id="cm-vov" type="number" step="10" min="50" value="200" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="cm-lambda" class="field-label">λ (1/V)</label>
+                <input id="cm-lambda" type="number" step="0.01" min="0.005" value="0.10" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="cm-gmro" class="field-label">g_m·r_o cascode</label>
+                <input id="cm-gmro" type="number" step="1" min="2" value="40" class="input-field input-mono">
+              </div>
+            </div>
+
+            <div class="mt-4" style="overflow-x:auto;">
+              <table class="lab-table">
+                <thead>
+                  <tr>
+                    <th>Cấu trúc</th>
+                    <th>V_out,min</th>
+                    <th>R_out</th>
+                    <th>Ghi chú</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Simple Mirror</td>
+                    <td id="cm-simple-vmin" class="font-mono">—</td>
+                    <td id="cm-simple-rout" class="font-mono">—</td>
+                    <td>Headroom tốt nhất</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Standard Cascode</td>
+                    <td id="cm-casc-vmin" class="font-mono">—</td>
+                    <td id="cm-casc-rout" class="font-mono">—</td>
+                    <td>Tốn 1×V_TH thêm</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;color:var(--text-primary);">Wide-Swing Cascode</td>
+                    <td id="cm-ws-vmin" class="font-mono">—</td>
+                    <td id="cm-ws-rout" class="font-mono">—</td>
+                    <td>R_out cao + V_min thấp</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="readout-box mt-3">
+              <div class="flex-between">
+                <div>
+                  <div class="readout-label">Dòng ngõ ra I_out = M · I_ref</div>
+                  <div id="cm-iout" class="readout-value-sm">—</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="readout-label">V_GS = V_TH + V_ov</div>
+                  <div id="cm-vgs" class="readout-value-sm">—</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           MODULE 4: NOISE & THERMAL BUDGET
+           ================================================================ -->
+      <div class="lab-panel" data-lab-panel="noise" role="tabpanel">
+        <div class="grid-2" style="align-items:start;">
+          <article class="surface-card p-card">
+            <div class="flex-wrap-row mb-3" style="gap:0.65rem;">
+              <div class="icon-box icon-box-amber">
+                <i data-lucide="waves" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:1.1rem;font-weight:700;">Thermal &amp; MOSFET Noise</h2>
+                <div class="font-mono muted-text" style="font-size:0.72rem;">S_v(f) = 4kTR &amp; 4kTγ/g_m</div>
+              </div>
+            </div>
+
+            <div class="lab-form-grid">
+              <div>
+                <label for="nz-temp" class="field-label">Nhiệt độ T (K)</label>
+                <input id="nz-temp" type="number" step="5" min="100" max="450" value="300" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="nz-r" class="field-label">Điện trở R (kΩ)</label>
+                <input id="nz-r" type="number" step="any" min="0.01" value="10" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="nz-gm" class="field-label">MOSFET g_m (mS)</label>
+                <input id="nz-gm" type="number" step="any" min="0.01" value="1" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="nz-gamma" class="field-label">Hệ số γ (2/3 long, ~1.2 short)</label>
+                <input id="nz-gamma" type="number" step="0.1" min="0.5" max="3" value="0.67" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="nz-bw" class="field-label">Băng thông BW (MHz)</label>
+                <input id="nz-bw" type="number" step="any" min="0.001" value="10" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="nz-bwtype" class="field-label">Hệ số NEB (Noise BW)</label>
+                <select id="nz-bwtype" class="input-field lab-select input-mono">
+                  <option value="1.5708">1-Pole RC (π/2 × f_3dB)</option>
+                  <option value="1">Brick-wall (1.0 × BW)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lab-readout-grid mt-4">
+              <div class="readout-box">
+                <div class="readout-label">Resistor Density √(4kTR)</div>
+                <div id="nz-res-dens" class="readout-value-sm">—</div>
+                <div id="nz-res-rms" class="readout-sub">RMS: —</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">MOS Input-Ref √(4kTγ/g_m)</div>
+                <div id="nz-mos-dens" class="readout-value-sm">—</div>
+                <div id="nz-mos-rms" class="readout-sub">RMS: —</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="surface-card p-card">
+            <div class="flex-wrap-row mb-3" style="gap:0.65rem;">
+              <div class="icon-box icon-box-cyan">
+                <i data-lucide="radio" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:1.1rem;font-weight:700;">kT/C Sampling &amp; SNR Budget</h2>
+                <div class="font-mono muted-text" style="font-size:0.72rem;">Switched-Capacitor, Sample &amp; Hold, ADC</div>
+              </div>
+            </div>
+
+            <div class="lab-form-grid">
+              <div>
+                <label for="ktc-c" class="field-label">Tụ lấy mẫu C_S (pF)</label>
+                <input id="ktc-c" type="number" step="0.1" min="0.001" value="1.0" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="ktc-vpp" class="field-label">Tín hiệu V_in,pp (V, sine)</label>
+                <input id="ktc-vpp" type="number" step="0.1" min="0.05" value="1.2" class="input-field input-mono">
+              </div>
+            </div>
+
+            <div class="lab-readout-grid cols-3 mt-4">
+              <div class="readout-box">
+                <div class="readout-label">v_n,rms = √(kT/C)</div>
+                <div id="ktc-vrms" class="readout-value">—</div>
+                <div class="readout-sub">không phụ thuộc R_on</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">Max SNR (ideal)</div>
+                <div id="ktc-snr" class="readout-value-sm">—</div>
+                <div class="readout-sub">tại V_sig,rms</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">ENOB giới hạn kT/C</div>
+                <div id="ktc-enob" class="readout-value-sm">—</div>
+                <div class="readout-sub">(SNR−1.76)/6.02</div>
+              </div>
+            </div>
+
+            <div class="lab-formula mt-4">
+              Quy tắc nhanh ở 300 K: C = 1 pF → √(kT/C) ≈ 64.3 µV_rms. Muốn giảm nhiễu đi 2× (−6 dB), phải tăng tụ C lên 4×!
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           MODULE 5: LAYOUT, PELGROM MISMATCH & PARASITICS
+           ================================================================ -->
+      <div class="lab-panel" data-lab-panel="layout" role="tabpanel">
+        <div class="grid-2" style="align-items:start;">
+          <!-- Pelgrom Mismatch -->
+          <article class="surface-card p-card">
+            <div class="flex-wrap-row mb-3" style="gap:0.65rem;">
+              <div class="icon-box icon-box-indigo">
+                <i data-lucide="grid" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:1.1rem;font-weight:700;">Pelgrom Mismatch Calculator</h2>
+                <div class="font-mono muted-text" style="font-size:0.72rem;">σ(ΔV_T) = A_VT / √(W·L)</div>
+              </div>
+            </div>
+
+            <div class="lab-form-grid">
+              <div>
+                <label for="mm-avt" class="field-label">A_VT (mV·µm)</label>
+                <input id="mm-avt" type="number" step="0.5" min="0.5" value="5.0" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mm-abeta" class="field-label">A_β (%·µm)</label>
+                <input id="mm-abeta" type="number" step="0.1" min="0.1" value="1.5" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mm-w" class="field-label">Tổng W mỗi thiết bị (µm)</label>
+                <input id="mm-w" type="number" step="0.5" min="0.1" value="10" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mm-l" class="field-label">Chiều dài L (µm)</label>
+                <input id="mm-l" type="number" step="0.1" min="0.05" value="1.0" class="input-field input-mono">
+              </div>
+            </div>
+
+            <div class="lab-readout-grid mt-4">
+              <div class="readout-box">
+                <div class="readout-label">σ(ΔV_T) (1σ offset)</div>
+                <div id="mm-svt" class="readout-value">—</div>
+                <div id="mm-svt3" class="readout-sub">3σ = —</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">σ(Δβ / β)</div>
+                <div id="mm-sbeta" class="readout-value-sm">—</div>
+                <div id="mm-area" class="readout-sub">W·L = — µm²</div>
+              </div>
+            </div>
+
+            <div class="lab-formula mt-4">
+              Thực hành layout cặp vi sai / mirror: luôn dùng <strong>Common-Centroid (ABBA)</strong>, cùng hướng gate (same orientation), thêm <strong>dummy fingers</strong> hai đầu và nối guard ring chống nhiễu substrate.
+            </div>
+          </article>
+
+          <!-- Metal Wire Parasitics & EM -->
+          <article class="surface-card p-card">
+            <div class="flex-wrap-row mb-3" style="gap:0.65rem;">
+              <div class="icon-box icon-box-emerald">
+                <i data-lucide="route" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:1.1rem;font-weight:700;">Metal Wire R, C, IR Drop &amp; EM</h2>
+                <div class="font-mono muted-text" style="font-size:0.72rem;">Kiểm tra dây nguồn &amp; tín hiệu nhạy</div>
+              </div>
+            </div>
+
+            <div class="lab-form-grid">
+              <div>
+                <label for="mw-rs" class="field-label">R_sheet (Ω/sq)</label>
+                <input id="mw-rs" type="number" step="0.01" min="0.001" value="0.08" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mw-cpa" class="field-label">C_unit (fF/µm)</label>
+                <input id="mw-cpa" type="number" step="0.02" min="0.01" value="0.20" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mw-len" class="field-label">Chiều dài dây L (µm)</label>
+                <input id="mw-len" type="number" step="10" min="1" value="500" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mw-w" class="field-label">Bề rộng dây W (µm)</label>
+                <input id="mw-w" type="number" step="0.1" min="0.1" value="1.0" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mw-i" class="field-label">Dòng điện DC I (mA)</label>
+                <input id="mw-i" type="number" step="0.1" min="0" value="1.0" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="mw-jmax" class="field-label">Giới hạn EM (mA/µm width)</label>
+                <input id="mw-jmax" type="number" step="0.1" min="0.1" value="1.0" class="input-field input-mono">
+              </div>
+            </div>
+
+            <div class="lab-readout-grid cols-3 mt-4">
+              <div class="readout-box">
+                <div class="readout-label">Điện trở dây R</div>
+                <div id="mw-r" class="readout-value-sm">—</div>
+                <div id="mw-sq" class="readout-sub">— squares</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">IR Drop (I·R)</div>
+                <div id="mw-ir" class="readout-value-sm">—</div>
+                <div class="readout-sub">dọc đường dây</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">Tụ ký sinh &amp; Elmore</div>
+                <div id="mw-c" class="readout-value-sm">—</div>
+                <div id="mw-delay" class="readout-sub">0.5·R·C = —</div>
+              </div>
+            </div>
+
+            <div class="readout-box mt-3 flex-between">
+              <span class="font-mono muted-text" style="font-size:0.78rem;">Mật độ dòng I/W: <strong id="mw-j" style="color:var(--text-primary);">—</strong></span>
+              <span id="mw-em-badge" class="tag tag-emerald">EM OK</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           MODULE 6: SPICE NETLIST & TESTBENCH GENERATOR
+           ================================================================ -->
+      <div class="lab-panel" data-lab-panel="spice" role="tabpanel">
+        <div class="lab-grid-main">
+          <article class="surface-card p-card">
+            <div class="flex-wrap-row mb-3" style="gap:0.65rem;">
+              <div class="icon-box icon-box-indigo">
+                <i data-lucide="terminal" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:1.1rem;font-weight:700;">SPICE Testbench Builder</h2>
+                <div class="font-mono muted-text" style="font-size:0.72rem;">Tương thích LTspice (macOS) &amp; ngspice</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="sp-template" class="field-label">Chọn mạch testbench</label>
+              <select id="sp-template" class="input-field lab-select input-mono">
+                <option value="iv">MOSFET I_D–V_DS DC Sweep</option>
+                <option value="cs">Common-Source Amp (.OP / .AC / .TRAN)</option>
+                <option value="diff">Differential Pair (.AC / CMRR)</option>
+                <option value="ota">2-Stage Miller OTA Stability (.AC + .MEAS)</option>
+              </select>
+            </div>
+
+            <div class="lab-form-grid">
+              <div>
+                <label for="sp-vdd" class="field-label">V_DD (V)</label>
+                <input id="sp-vdd" type="number" step="0.1" value="1.8" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="sp-w" class="field-label">W (µm)</label>
+                <input id="sp-w" type="number" step="0.5" value="10" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="sp-l" class="field-label">L (µm)</label>
+                <input id="sp-l" type="number" step="0.05" value="0.5" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="sp-cl" class="field-label">C_L (pF)</label>
+                <input id="sp-cl" type="number" step="0.5" value="2" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="sp-ibias" class="field-label">I_bias (µA)</label>
+                <input id="sp-ibias" type="number" step="5" value="100" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="sp-vcm" class="field-label">V_cm / V_bias (V)</label>
+                <input id="sp-vcm" type="number" step="0.05" value="0.85" class="input-field input-mono">
+              </div>
+            </div>
+
+            <div class="flex-wrap-row mt-4">
+              <button type="button" id="sp-copy-btn" class="btn btn-primary btn-sm">
+                <i data-lucide="copy" style="width:14px;height:14px;"></i>
+                Sao chép Netlist
+              </button>
+              <button type="button" id="sp-download-btn" class="btn btn-secondary btn-sm">
+                <i data-lucide="download" style="width:14px;height:14px;"></i>
+                Tải file .cir
+              </button>
+            </div>
+          </article>
+
+          <article class="surface-card p-card" style="padding:1.25rem;">
+            <div class="flex-between mb-2">
+              <span id="sp-filename" class="font-mono muted-text" style="font-size:0.78rem;">testbench.cir</span>
+              <span class="tag tag-accent">SPICE DECK</span>
+            </div>
+            <pre id="sp-output" class="lab-code-box"></pre>
+          </article>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           MODULE 7: CONVERTERS & ANALOG PROJECT SIGN-OFF CHECKLIST
+           ================================================================ -->
+      <div class="lab-panel" data-lab-panel="utils" role="tabpanel">
+        <div class="grid-3">
+          <!-- RC Pole -->
+          <article class="surface-card p-card">
+            <h3 style="margin:0 0 0.75rem;font-size:1rem;font-weight:700;">RC Pole / Cutoff</h3>
+            <div class="lab-form-grid">
+              <div>
+                <label for="rc-r" class="field-label">R (kΩ)</label>
+                <input id="rc-r" type="number" step="any" min="0" value="10" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="rc-c" class="field-label">C (pF)</label>
+                <input id="rc-c" type="number" step="any" min="0" value="15.9" class="input-field input-mono">
+              </div>
+            </div>
+            <div class="readout-box mt-3">
+              <div class="readout-label">f_c = 1/(2πRC)</div>
+              <div id="rc-fc" class="readout-value-sm">—</div>
+              <div id="rc-tau" class="readout-sub">τ = —</div>
+            </div>
+          </article>
+
+          <!-- Gain <-> dB -->
+          <article class="surface-card p-card">
+            <h3 style="margin:0 0 0.75rem;font-size:1rem;font-weight:700;">Gain ↔ dB ↔ dBm</h3>
+            <div class="lab-form-grid">
+              <div>
+                <label for="db-gain" class="field-label">Gain (V/V)</label>
+                <input id="db-gain" type="number" step="any" min="0" value="100" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="db-value" class="field-label">Voltage (dB)</label>
+                <input id="db-value" type="number" step="any" value="40" class="input-field input-mono">
+              </div>
+            </div>
+            <div class="readout-box mt-3">
+              <div class="readout-label">Power dB (10·log₁₀)</div>
+              <div id="db-power" class="readout-value-sm">—</div>
+              <div id="db-note" class="readout-sub">—</div>
+            </div>
+          </article>
+
+          <!-- Settling Time -->
+          <article class="surface-card p-card">
+            <h3 style="margin:0 0 0.75rem;font-size:1rem;font-weight:700;">Settling Time (1-Pole)</h3>
+            <div class="lab-form-grid">
+              <div>
+                <label for="st-bw" class="field-label">Closed-loop BW (MHz)</label>
+                <input id="st-bw" type="number" step="1" min="0.1" value="50" class="input-field input-mono">
+              </div>
+              <div>
+                <label for="st-err" class="field-label">Sai số (%) </label>
+                <input id="st-err" type="number" step="0.01" min="0.001" max="50" value="0.1" class="input-field input-mono">
+              </div>
+            </div>
+            <div class="readout-box mt-3">
+              <div class="readout-label">t_settle = N·τ</div>
+              <div id="st-time" class="readout-value-sm">—</div>
+              <div id="st-n" class="readout-sub">N = ln(1/ε) = —</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sign-off Checklist -->
+        <article class="surface-card p-card mt-4">
+          <div class="flex-between mb-3" style="flex-wrap:wrap;gap:0.75rem;">
+            <div>
+              <h2 style="margin:0;font-size:1.15rem;font-weight:700;">Analog IC Project Sign-off Checklist</h2>
+              <div class="font-mono muted-text" style="font-size:0.75rem;">Tự động lưu trạng thái trên trình duyệt (localStorage)</div>
+            </div>
+            <div class="flex-wrap-row" style="gap:0.75rem;">
+              <span id="chk-summary" class="tag tag-accent">0 / 0 hoàn thành</span>
+              <button type="button" id="chk-reset-btn" class="btn btn-secondary btn-sm">Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="lab-progress-track mb-4">
+            <div id="chk-progress-fill" class="lab-progress-fill"></div>
+          </div>
+
+          <div id="chk-container" class="grid-3"></div>
+        </article>
+      </div>
     </section>
   </main>
 

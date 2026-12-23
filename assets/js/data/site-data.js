@@ -37,7 +37,7 @@ window.SITE_DATA = {
     { id: 'home', label: 'Trang chủ', href: 'index.html' },
     { id: 'about', label: 'Giới thiệu', href: 'about.html' },
     { id: 'projects', label: 'Dự án', href: 'projects.html' },
-    { id: 'tools', label: 'Công cụ', href: 'tools.html' },
+    { id: 'tools', label: 'Analog IC Design Lab', href: 'tools.html' },
     { id: 'contact', label: 'Liên hệ', href: 'contact.html' }
   ],
 
@@ -154,32 +154,6 @@ window.SITE_DATA = {
         'Đào sâu cơ chế giao tiếp mạng Java: `ServerSocket`, `ObjectInputStream`/`ObjectOutputStream`, mô hình `Request`/`Response`, DTO và xử lý đa luồng (concurrency).'
       ],
       repoUrl: 'https://github.com/nnh911/Java-Auction-Project'
-    },
-    {
-      id: 'analog-ltspice-lab-template',
-      featured: true,
-      category: 'analog',
-      categoryLabel: 'Analog / IC Lab',
-      tone: 'cyan',
-      status: 'Đang xây dựng',
-      year: '2026',
-      stack: 'LTspice · Razavi · UETChip+',
-      team: 'Cá nhân / UETChip+ Training',
-      title: 'Bộ thí nghiệm mô phỏng Analog CMOS cơ bản',
-      summary:
-        'Tổng hợp các bài mô phỏng trong giai đoạn training tại CLB UETChip+ theo sách Design of Analog CMOS Integrated Circuits (Behzad Razavi), từ đặc tuyến linh kiện đến các tầng khuếch đại cơ bản trên LTspice.',
-      highlights: [
-        { label: 'Công cụ', value: 'LTspice trên macOS' },
-        { label: 'Phân tích', value: 'DC Sweep · AC · Transient' },
-        { label: 'Mục tiêu', value: 'Trực giác gm, ro & headroom' }
-      ],
-      tags: ['LTspice', 'MOSFET', 'SmallSignal', 'CS-Amp', 'Razavi'],
-      details: [
-        'Không gian chuẩn để lưu lại schematic, netlist, biểu đồ đáp ứng tần số và nhận xét sau mỗi bài lab.',
-        'Dễ dàng mở rộng thêm các khối mới như Differential Pair, Active Load hay Bandgap Reference sau này.',
-        'Mỗi entry có thể gắn kèm link repo GitHub chứa file `.asc` và báo cáo Markdown.'
-      ],
-      repoUrl: 'https://github.com/Le2Thinh'
     }
   ],
 

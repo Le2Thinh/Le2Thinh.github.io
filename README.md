@@ -10,7 +10,7 @@ Trang web được thiết kế theo kiến trúc **tĩnh đa trang (multi-page 
 ├── index.html                  # Trang chủ: Hero, signal card, 3 trụ cột & dự án nổi bật
 ├── about.html                  # Giới thiệu, nền tảng, lộ trình phát triển & phương pháp học
 ├── projects.html               # Dự án & Lab Notebook (lọc theo danh mục + modal chi tiết)
-├── tools.html                  # Công cụ tính nhanh Analog IC (RC, dB, MOSFET) & tài nguyên EDA
+├── tools.html                  # Analog IC Design Lab — phòng lab tính toán & phân tích mạch CMOS
 ├── contact.html                # Liên hệ & chủ đề kết nối
 ├── Context.md                  # Ngữ cảnh dự án & định hướng cập nhật
 └── assets/
