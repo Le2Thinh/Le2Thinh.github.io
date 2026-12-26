@@ -70,6 +70,10 @@
     const el = $(id);
     if (el) el.textContent = text;
   };
+  const setHtml = (id, html) => {
+    const el = $(id);
+    if (el) el.innerHTML = html;
+  };
 
   function formatSI(value, unit, digits = 2) {
     if (!Number.isFinite(value)) return '—';
@@ -235,7 +239,7 @@
       html += `<circle cx="${ox}" cy="${oy}" r="5.5" fill="var(--accent-emerald)" stroke="#fff" stroke-width="1.5"/>`;
 
       // Axis label
-      html += `<text x="${padL + pw / 2}" y="${H - 2}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.75">|V_DS| (V) — ${mosType.toUpperCase()}</text>`;
+      html += `<text x="${padL + pw / 2}" y="${H - 2}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.75">|V<tspan dy="2.5" font-size="7.5">DS</tspan><tspan dy="-2.5">| (V) — ${mosType.toUpperCase()}</tspan></text>`;
       svg.innerHTML = html;
     }
 
@@ -269,13 +273,13 @@
       setText('mos-wl', wl.toFixed(1));
       setText('mos-w', `W = ${wUm.toFixed(2)} µm`);
       setText('mos-gm', formatSI(gm, 'S'));
-      setText('mos-gmid', `gm/ID = ${gmId.toFixed(1)} V⁻¹`);
+      setHtml('mos-gmid', `g<sub>m</sub>/I<sub>D</sub> = ${gmId.toFixed(1)} V<sup>−1</sup>`);
       setText('mos-ro', Number.isFinite(ro) ? formatSI(ro, 'Ω') : '∞');
-      setText('mos-va', Number.isFinite(va) ? `V_A = ${va.toFixed(1)} V` : 'V_A = ∞');
+      setHtml('mos-va', Number.isFinite(va) ? `V<sub>A</sub> = ${va.toFixed(1)} V` : 'V<sub>A</sub> = ∞');
       setText('mos-av0', Number.isFinite(av0) ? `${av0.toFixed(1)} V/V` : '∞');
       setText('mos-av0-db', Number.isFinite(av0Db) ? `${av0Db.toFixed(1)} dB` : '∞ dB');
       setText('mos-vgs', `${(vth + vov).toFixed(3)} V`);
-      setText('mos-vdsat', `V_DSAT = ${vov.toFixed(3)} V`);
+      setHtml('mos-vdsat', `V<sub>DSAT</sub> = ${vov.toFixed(3)} V`);
       setText('mos-ft', formatSI(ft, 'Hz', 1));
 
       const badge = $('mos-region-badge');
@@ -364,7 +368,7 @@
 
       const gbwIdeal = Math.pow(10, a0Db / 20) * fp1;
       setText('bode-fu', fu ? formatSI(fu, 'Hz', 2) : '—');
-      setText('bode-gbw', `A₀·f_p1 = ${formatSI(gbwIdeal, 'Hz', 1)}`);
+      setHtml('bode-gbw', `A<sub>0</sub>·f<sub>p1</sub> = ${formatSI(gbwIdeal, 'Hz', 1)}`);
       setText('bode-pm', pm !== null ? `${pm.toFixed(1)}°` : '—');
       setText('bode-pm-note', fu ? `tại ${formatSI(fu, 'Hz', 1)}` : 'không cắt 0 dB');
       setText('bode-gm', gm !== null ? `${gm.toFixed(1)} dB` : '> 40 dB');
@@ -494,7 +498,7 @@
       setText('ota-gm6', formatSI(gm6, 'S', 2));
       setText('ota-rz', formatSI(rz, 'Ω', 2));
       setText('ota-pd', formatSI(pd, 'W', 2));
-      setText('ota-i2', `I_2 ≈ ${formatSI(i2, 'A', 1)}`);
+      setHtml('ota-i2', `I<sub>2</sub> ≈ ${formatSI(i2, 'A', 1)}`);
     }
 
     function updateMirror() {
@@ -543,9 +547,10 @@
       const resRms = resDens * Math.sqrt(effBw);
       const mosRms = mosDens * Math.sqrt(effBw);
 
-      setText('nz-res-dens', `${(resDens * 1e9).toFixed(2)} nV/√Hz`);
+      const sqrtHz = '<span class="math-sqrt"><span class="rad">√</span><span class="radicand">Hz</span></span>';
+      setHtml('nz-res-dens', `${(resDens * 1e9).toFixed(2)} nV/${sqrtHz}`);
       setText('nz-res-rms', `RMS: ${formatSI(resRms, 'V', 2)}`);
-      setText('nz-mos-dens', `${(mosDens * 1e9).toFixed(2)} nV/√Hz`);
+      setHtml('nz-mos-dens', `${(mosDens * 1e9).toFixed(2)} nV/${sqrtHz}`);
       setText('nz-mos-rms', `RMS: ${formatSI(mosRms, 'V', 2)}`);
     }
 
@@ -592,7 +597,7 @@
       setText('mm-svt', `${svt.toFixed(2)} mV`);
       setText('mm-svt3', `3σ = ${(3 * svt).toFixed(2)} mV`);
       setText('mm-sbeta', `${sbeta.toFixed(2)} %`);
-      setText('mm-area', `W·L = ${area.toFixed(2)} µm²`);
+      setHtml('mm-area', `W·L = ${area.toFixed(2)} µm<sup>2</sup>`);
     }
 
     function updateWire() {
@@ -616,7 +621,7 @@
       setText('mw-ir', formatSI(ir, 'V', 2));
       setText('mw-c', formatSI(C, 'F', 2));
       setText('mw-delay', `0.5·R·C = ${formatSI(delay, 's', 2)}`);
-      setText('mw-j', `${j.toFixed(2)} mA/µm`);
+      setHtml('mw-j', `${j.toFixed(2)} mA/µm`);
 
       const em = $('mw-em-badge');
       if (em) {
@@ -900,7 +905,83 @@ M0 nbias nbias 0 0 nch W=${w * 2}u L=${l}u
     renderChecklist();
   }
 
+  function renderGuides() {
+    const guides = window.LAB_GUIDES;
+    if (!guides) return;
+
+    document.querySelectorAll('[data-guide]').forEach((host) => {
+      const key = host.dataset.guide;
+      const g = guides[key];
+      if (!g) return;
+
+      host.innerHTML = `
+        <article class="lab-guide-card">
+          <div class="lab-guide-header">
+            <h3 class="lab-guide-title">
+              <i data-lucide="book-open" style="width:16px;height:16px;color:var(--accent-primary);"></i>
+              <span>${g.title}</span>
+            </h3>
+            <span class="tag ${g.badgeClass || 'tag-accent'}">${g.badge}</span>
+          </div>
+
+          <div class="lab-guide-grid">
+            <div>
+              <h4 class="lab-guide-col-title">Vai trò &amp; ý nghĩa trong Analog IC</h4>
+              <p class="lab-guide-text">${g.role}</p>
+            </div>
+
+            <div>
+              <h4 class="lab-guide-col-title">Các công thức cốt lõi</h4>
+              <div class="lab-formula-list">
+                ${g.formulas
+                  .map(
+                    (f) => `
+                    <div class="lab-formula-item">
+                      <div class="math-expr">${f.expr}</div>
+                      <small>${f.note}</small>
+                    </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="lab-guide-col-title">Các bước thực hiện tính toán</h4>
+              <ol class="lab-steps">
+                ${g.steps.map((s) => `<li>${s}</li>`).join('')}
+              </ol>
+            </div>
+          </div>
+
+          <div class="lab-glossary">
+            <h4 class="lab-glossary-title">
+              <i data-lucide="list-checks" style="width:15px;height:15px;"></i>
+              Chú giải chi tiết các tham số &amp; đại lượng
+            </h4>
+            <div class="lab-glossary-grid">
+              ${g.glossary
+                .map(
+                  (item) => `
+                  <div class="lab-glossary-item">
+                    <div class="lab-glossary-head">
+                      <div>
+                        <span class="lab-glossary-sym">${item.sym}</span>
+                        <span class="lab-glossary-name">— ${item.name}</span>
+                      </div>
+                      <span class="tag">${item.unit}</span>
+                    </div>
+                    <p class="lab-glossary-desc">${item.desc}</p>
+                  </div>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </article>`;
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    renderGuides();
     initTabs();
     initMosfetModule();
     initBodeModule();

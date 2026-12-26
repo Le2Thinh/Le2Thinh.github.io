@@ -1185,3 +1185,282 @@ main.site-main {
 .lab-table tr:last-child td {
   border-bottom: none;
 }
+
+/* Module Theory / Formula / Step-by-step Guide Card */
+.lab-guide-card {
+  margin-top: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.lab-guide-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lab-guide-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lab-guide-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .lab-guide-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+  }
+}
+
+.lab-guide-col-title {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  margin: 0 0 0.6rem;
+}
+
+.lab-guide-text {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.lab-formula-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lab-formula-item {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.lab-formula-item small {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.lab-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.lab-steps li strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   MATHEMATICAL TYPOGRAPHY (Subscripts, Fractions, Square-root Vinculum)
+   ========================================================================== */
+.lab-panel sub,
+.lab-panel sup,
+.math-expr sub,
+.math-expr sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.lab-panel sub,
+.math-expr sub {
+  bottom: -0.24em;
+}
+
+.lab-panel .readout-label {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.72rem;
+}
+
+.lab-panel sup,
+.math-expr sup {
+  top: -0.45em;
+}
+
+.math-expr {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 0.14em;
+  font-size: 0.88em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.math-frac > .num {
+  display: block;
+  padding: 0 0.28em 0.1em;
+  border-bottom: 1px solid currentColor;
+  width: 100%;
+}
+
+.math-frac > .den {
+  display: block;
+  padding: 0.1em 0.28em 0;
+}
+
+.math-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 0.08em;
+}
+
+.math-sqrt > .rad {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.08em;
+  line-height: 1;
+  padding-right: 0.05em;
+  transform: scaleY(1.06);
+  transform-origin: bottom;
+}
+
+.math-sqrt > .radicand {
+  display: inline-flex;
+  align-items: center;
+  border-top: 1.5px solid currentColor;
+  padding: 0.08em 0.28em 0 0.18em;
+  line-height: 1.25;
+}
+
+/* Unit fraction inside labels / readouts */
+.unit-frac {
+  font-size: 0.84em;
+  margin-left: 0.15em;
+}
+
+/* Parameter Glossary Card */
+.lab-glossary {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lab-glossary-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lab-glossary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .lab-glossary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lab-glossary-item {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lab-glossary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.lab-glossary-sym {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.lab-glossary-name {
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  margin-left: 0.35rem;
+}
+
+.lab-glossary-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.lab-glossary-desc strong {
+  color: var(--text-primary);
+}
+
+/* Override formula item to comfortably hold tall fractions & sqrt */
+.lab-formula-item {
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
